@@ -43,7 +43,7 @@ const html = `<!doctype html>
 <body>
   <div class="top">
     <span class="name">Ömer Faruk Taşdemir</span>
-    <span class="role">Backend Engineer</span>
+    <span class="role">Team Lead · Go Backend Engineer</span>
   </div>
   <h1>I build backend systems that stay reliable.</h1>
   <div class="foot">

@@ -57,7 +57,7 @@ test.describe('English page', () => {
     // Kapalı depo kartı bağlantı değildir ve "Private repository" ile işaretlenir.
     const privateRow = page
       .locator('[data-testid="project-list"] > li')
-      .filter({ has: page.getByRole('heading', { name: 'KARE Rehber' }) });
+      .filter({ has: page.getByRole('heading', { name: 'Kurban Video' }) });
     await expect(privateRow.locator('a')).toHaveCount(0);
   });
 
@@ -95,6 +95,21 @@ test.describe('Turkish page', () => {
     await expect(page).toHaveURL(/omerfruk|localhost:\d+\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
+});
+
+test.describe('CV download', () => {
+  for (const [path, lang] of [
+    ['/', 'en'],
+    ['/tr/', 'tr'],
+  ] as const) {
+    test(`${lang} page links to its own PDF`, async ({ page, request }) => {
+      await page.goto(path);
+      const link = page.locator('a[download]');
+      await expect(link).toHaveAttribute('href', `/cv/omer-faruk-tasdemir-cv-${lang}.pdf`);
+      const res = await request.get((await link.getAttribute('href')) ?? '');
+      expect(res.headers()['content-type']).toContain('application/pdf');
+    });
+  }
 });
 
 test.describe('Prerendered output', () => {

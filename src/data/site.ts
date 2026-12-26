@@ -13,8 +13,8 @@ export const profile = {
   /** Header ve favicon'da kullanılan monogram. */
   monogram: 'ÖFT',
   role: {
-    en: 'Backend Engineer',
-    tr: 'Backend Geliştirici',
+    en: 'Team Lead · Go Backend Engineer',
+    tr: 'Team Lead · Go Backend Geliştirici',
   } satisfies L10n,
   /**
    * Hero başlığı (H1). İsim künyede ve sayfa başlığında geçtiği için buraya
@@ -41,7 +41,7 @@ export const profile = {
  * ayrılmış düz bilgi — sayfanın geri kalanıyla aynı sakinlikte.
  */
 export const heroFacts: ReadonlyArray<L10n> = [
-  { en: 'Five years of professional work', tr: 'Beş yıllık profesyonel deneyim' },
+  { en: '5+ years of professional work', tr: '5 yılı aşkın profesyonel deneyim' },
   { en: 'Isparta, Türkiye', tr: 'Isparta, Türkiye' },
   { en: 'Available for freelance', tr: 'Freelance projelere açık' },
 ];
@@ -65,11 +65,11 @@ export const nav: ReadonlyArray<{ id: string; label: L10n }> = [
 export const workFilters: ReadonlyArray<{ id: WorkGroup | 'all'; label: L10n }> = [
   { id: 'all', label: { en: 'All', tr: 'Tümü' } },
   { id: 'api', label: { en: 'Backend & APIs', tr: 'Backend & API' } },
-  { id: 'realtime', label: { en: 'Real-time & clients', tr: 'Gerçek zamanlı & istemci' } },
+  { id: 'apps', label: { en: 'Desktop & mobile', tr: 'Masaüstü & mobil' } },
   { id: 'ml', label: { en: 'Data & ML', tr: 'Veri & makine öğrenmesi' } },
 ];
 
-export type WorkGroup = 'api' | 'realtime' | 'ml';
+export type WorkGroup = 'api' | 'apps' | 'ml';
 
 export interface Project {
   id: string;
@@ -84,6 +84,61 @@ export interface Project {
 
 export const projects: readonly Project[] = [
   {
+    id: 'kurban-video',
+    title: 'Kurban Video',
+    group: 'api',
+    summary: {
+      en: 'Multi-tenant platform that delivers qurban videos to their shareholders. Videos arrive through a Telegram bot, pass through a RabbitMQ queue for QR detection and FFmpeg processing, and are announced by SMS and WhatsApp. I am its top contributor.',
+      tr: 'Kurban videolarını hissedarlarına ulaştıran çok kiracılı platform. Videolar Telegram botuyla alınıyor, RabbitMQ kuyruğunda QR tespiti ve FFmpeg işlemesinden geçiyor, SMS ve WhatsApp ile bildiriliyor. Projenin en çok katkı veren geliştiricisiyim.',
+    },
+    tags: ['Go', 'PostgreSQL', 'RabbitMQ', 'AWS S3', 'Vue.js'],
+    href: null,
+  },
+  {
+    id: 'hayrat-hesabim',
+    title: 'Hayrat Hesabım',
+    group: 'api',
+    summary: {
+      en: 'Central identity and single sign-on service running in production: OpenID Connect, OTP sign-in, a scoped management API and an audit log. I am its top contributor.',
+      tr: 'Canlıda çalışan merkezi kimlik ve tek oturum açma servisi: OpenID Connect, OTP ile giriş, yetkisi sınırlandırılmış yönetim API’si ve denetim kaydı. Projenin en çok katkı veren geliştiricisiyim.',
+    },
+    tags: ['Go', 'PostgreSQL', 'Redis', 'OpenID Connect'],
+    href: null,
+  },
+  {
+    id: 'hay360',
+    title: 'Hay360',
+    group: 'api',
+    summary: {
+      en: 'Enterprise management system for non-profit work, built by a larger team. I develop features in the donation, reporting, sponsorship and signature approval modules.',
+      tr: 'Sivil toplum çalışmaları için kalabalık bir ekiple geliştirilen kurumsal yönetim sistemi. Bağış, raporlama, sponsorluk ve imza onay modüllerinde geliştirme yapıyorum.',
+    },
+    tags: ['Go', 'PostgreSQL', 'Redis', 'Vue.js'],
+    href: null,
+  },
+  {
+    id: 'vazifedar',
+    title: 'Vazifedar',
+    group: 'apps',
+    summary: {
+      en: 'In-house task assignment and tracking: a native macOS app in SwiftUI, a Go backend and a Vue admin panel. I built the macOS app and its backend, and distribute it through Homebrew.',
+      tr: 'Kurum içi görev atama ve takip sistemi: SwiftUI ile yazılmış macOS uygulaması, Go backend’i ve Vue yönetim paneli. macOS uygulamasını ve backend’ini geliştirdim, Homebrew ile dağıtıyorum.',
+    },
+    tags: ['Go', 'SwiftUI', 'macOS', 'PostgreSQL'],
+    href: null,
+  },
+  {
+    id: 'matbaa',
+    title: 'Matbaa Yönetim Sistemi',
+    group: 'api',
+    summary: {
+      en: 'Production management for a printing house, from work orders to station tracking, backed by a large automated test suite. I built most of it on my own; it is currently in pilot.',
+      tr: 'İş emirlerinden istasyon takibine kadar matbaa üretimini yöneten, geniş bir otomatik test setiyle korunan sistem. Büyük bölümünü tek başıma geliştirdim; şu an pilot aşamasında.',
+    },
+    tags: ['Go', 'PostgreSQL', 'Vue.js', 'Docker'],
+    href: null,
+  },
+  {
     id: 'awqatsalah',
     title: 'AwqatSalah Cookbook',
     group: 'api',
@@ -91,41 +146,8 @@ export const projects: readonly Project[] = [
       en: 'Client examples for the Diyanet AwqatSalah API across five language stacks, all held to one shared technical contract: token caching, quota-aware authentication and secure secret handling.',
       tr: 'Diyanet AwqatSalah API’sini beş ayrı teknoloji yığınıyla kullanan örnek koleksiyonu. Hepsi tek bir teknik sözleşmeye bağlı: token önbelleği, kota farkındalıklı kimlik doğrulama ve gizli bilgi yönetimi.',
     },
-    tags: ['Go', 'JavaScript', 'Python', 'C#', 'REST'],
+    tags: ['Go', 'JavaScript', 'Python', 'REST'],
     href: 'https://github.com/omerfruk/AwqatSalah-Cookbook',
-  },
-  {
-    id: 'kare-rehber',
-    title: 'KARE Rehber',
-    group: 'api',
-    summary: {
-      en: 'Student and coach guidance platform on PostgreSQL and Docker: role-based access, OTP sign-in, audit logging, messaging, notifications and reporting — with 41 automated tests and a smoke-check flow.',
-      tr: 'PostgreSQL ve Docker tabanlı öğrenci-koç rehberlik platformu: rol bazlı erişim, OTP girişi, audit log, mesajlaşma, bildirim ve raporlama. 41 otomatik test ve smoke-check akışı belgelenmiş.',
-    },
-    tags: ['PostgreSQL', 'Docker', 'RBAC', 'Audit log'],
-    href: null,
-  },
-  {
-    id: 'seslen',
-    title: 'Seslen',
-    group: 'realtime',
-    summary: {
-      en: 'WebSocket server in Go with a SwiftUI macOS client: token-based authentication, per-organisation isolation, server-side authorization checks and a Docker deployment.',
-      tr: 'Go ile yazılmış WebSocket sunucusu ve SwiftUI macOS istemcisi: token tabanlı kimlik doğrulama, kurum bazlı izolasyon, sunucu tarafı yetki doğrulama ve Docker ile dağıtım.',
-    },
-    tags: ['Go', 'WebSocket', 'SwiftUI', 'SQLite'],
-    href: null,
-  },
-  {
-    id: 'go-generics-api',
-    title: 'go-generics-api',
-    group: 'api',
-    summary: {
-      en: 'REST API skeleton where Go generics carry reusable CRUD handlers and service layers, so a new resource needs a type rather than another copy of the same code.',
-      tr: 'Go generics ile yeniden kullanılabilir CRUD handler ve servis katmanı kuran REST API iskeleti. Yeni bir kaynak eklemek aynı kodu kopyalamak yerine bir tip tanımlamak oluyor.',
-    },
-    tags: ['Go', 'Fiber', 'PostgreSQL', 'Generics'],
-    href: 'https://github.com/omerfruk/go-generics-api',
   },
   {
     id: 'xray-landmark',
@@ -137,28 +159,6 @@ export const projects: readonly Project[] = [
     },
     tags: ['Python', 'PyTorch', 'MONAI'],
     href: 'https://github.com/omerfruk/xray_landmark',
-  },
-  {
-    id: 'go-mongodb-api',
-    title: 'go-mongodb-api',
-    group: 'api',
-    summary: {
-      en: 'Layered Go REST API over MongoDB covering CRUD and aggregation pipelines, with handler, service and repository kept deliberately separate.',
-      tr: 'MongoDB üzerinde katmanlı Go REST API: CRUD ve aggregation örnekleri; handler, servis ve repository katmanları bilinçli olarak ayrı tutulmuş.',
-    },
-    tags: ['Go', 'Fiber', 'MongoDB'],
-    href: 'https://github.com/omerfruk/go-mongodb-api',
-  },
-  {
-    id: 's3-operations',
-    title: 'Amazon S3 Bucket Operations',
-    group: 'api',
-    summary: {
-      en: 'Tested AWS SDK for Go v2 examples for everyday bucket and object work, using the standard credential chain instead of keys pasted into source.',
-      tr: 'Günlük bucket ve nesne işleri için test edilmiş AWS SDK for Go v2 örnekleri. Anahtarları koda gömmek yerine standart kimlik zinciri kullanılıyor.',
-    },
-    tags: ['Go', 'AWS', 'S3'],
-    href: 'https://github.com/omerfruk/Amazon-S3-Bucket-Operations',
   },
 ];
 
@@ -230,7 +230,10 @@ export interface TimelineEntry {
 export const experience: readonly TimelineEntry[] = [
   {
     org: 'Hay Teknoloji ve Yazılım A.Ş.',
-    title: { en: 'Developer · Full-time', tr: 'Developer · Tam zamanlı' },
+    title: {
+      en: 'Team Lead, Backend Engineer · Full-time',
+      tr: 'Team Lead, Backend Geliştirici · Tam zamanlı',
+    },
     period: { en: 'Jan 2021 — present', tr: 'Ocak 2021 — devam' },
     meta: { en: 'Isparta, Türkiye', tr: 'Isparta, Türkiye' },
     current: true,
@@ -262,9 +265,8 @@ export const education: readonly TimelineEntry[] = [
       en: 'MSc, Computer Engineering',
       tr: 'Bilgisayar Mühendisliği, Yüksek Lisans',
     },
-    period: { en: 'Aug 2023 — present', tr: 'Ağustos 2023 — devam' },
+    period: { en: 'Aug 2023 — Oct 2026', tr: 'Ağustos 2023 — Ekim 2026' },
     meta: { en: 'Isparta, Türkiye', tr: 'Isparta, Türkiye' },
-    current: true,
   },
   {
     org: 'Kütahya Dumlupınar Üniversitesi',
@@ -277,6 +279,15 @@ export const education: readonly TimelineEntry[] = [
 /* --------------------------------------------------------------------------
    İletişim
    -------------------------------------------------------------------------- */
+
+/**
+ * İndirilebilir özgeçmiş (public/cv/). Herkese açık sürümdür: telefon ve kişisel
+ * gmail adresi PDF'te de yer almaz.
+ */
+export const cv = {
+  en: '/cv/omer-faruk-tasdemir-cv-en.pdf',
+  tr: '/cv/omer-faruk-tasdemir-cv-tr.pdf',
+} satisfies L10n;
 
 export const contact = {
   /**
@@ -319,16 +330,17 @@ export const copy = {
   langSwitchTitle: { en: 'Switch to Turkish', tr: 'Switch to English' },
 
   heroPrimaryCta: { en: 'Get in touch', tr: 'İletişime geç' },
+  cvCta: { en: 'Download CV (PDF)', tr: 'CV’yi indir (PDF)' },
   heroSecondaryCta: { en: 'See the work', tr: 'Projelere bak' },
 
   workEyebrow: { en: 'Selected work', tr: 'Seçili projeler' },
   workTitle: {
-    en: 'Systems I have designed, built and kept running.',
-    tr: 'Tasarladığım, kurduğum ve ayakta tuttuğum sistemler.',
+    en: 'Systems I have built, with my team and on my own.',
+    tr: 'Ekibimle ve tek başıma kurduğum sistemler.',
   },
   workDescription: {
-    en: 'Public repositories carry the source. Two entries are client work under a private repository, so they are described rather than linked.',
-    tr: 'Herkese açık depolar kaynak kodu içerir. İki kayıt kapalı depodaki müşteri işi olduğu için bağlantı yerine açıklama veriliyor.',
+    en: 'Most of these are company projects in private repositories, so they are described rather than linked. The public ones carry their source.',
+    tr: 'Çoğu kapalı depodaki şirket projeleri olduğu için bağlantı yerine açıklama veriliyor. Herkese açık olanlarda kaynak koda ulaşabilirsin.',
   },
   workPrivate: { en: 'Private repository', tr: 'Kapalı depo' },
   workViewRepo: { en: 'View repository', tr: 'Depoyu görüntüle' },

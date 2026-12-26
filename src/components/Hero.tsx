@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { contact, copy, heroFacts, profile } from '../data/site';
+import { contact, copy, cv, heroFacts, profile } from '../data/site';
 import { t } from '../lib/i18n';
 import type { Lang } from '../lib/i18n';
 
@@ -46,6 +46,15 @@ export function Hero({ lang }: { lang: Lang }) {
           >
             <span className="underline decoration-line underline-offset-[6px] transition-colors group-hover:decoration-faint">
               {t(copy.heroSecondaryCta, lang)}
+            </span>
+          </a>
+          <a
+            href={t(cv, lang)}
+            download
+            className="group inline-flex items-center gap-2 text-[1.0625rem] text-muted transition-colors hover:text-ink"
+          >
+            <span className="underline decoration-line underline-offset-[6px] transition-colors group-hover:decoration-faint">
+              {t(copy.cvCta, lang)}
             </span>
           </a>
         </div>
